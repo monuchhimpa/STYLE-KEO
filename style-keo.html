@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE KEO — Women's Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --pink: #D4537E; --pink-light: #FBEAF0; --coral: #D85A30;
+    --amber: #EF9F27; --dark: #1a1a1a; --light: #fafaf8; --muted: #888780;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--light); color: var(--dark); overflow-x: hidden; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(250,250,248,0.97); border-bottom: 0.5px solid #e0ddd6; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; letter-spacing: 3px; color: var(--dark); }
+  .logo span { color: var(--pink); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover, .nav-links a.active { color: var(--dark); }
+  .nav-cta { background: var(--dark); color: white; padding: 10px 24px; font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--pink); }
+  .page { display: none; padding-top: 70px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 70px); }
+  .hero-left { background: var(--dark); display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem; position: relative; overflow: hidden; }
+  .hero-left::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: var(--pink); opacity: 0.12; }
+  .hero-badge { display: inline-block; background: var(--pink); color: white; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; margin-bottom: 2rem; width: fit-content; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; line-height: 1.05; color: white; margin-bottom: 1.5rem; }
+  .hero-title em { font-style: italic; color: var(--amber); }
+  .hero-desc { color: #aaa; font-size: 15px; line-height: 1.8; max-width: 400px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; }
+  .btn-primary { background: var(--pink); color: white; padding: 14px 36px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: none; font-weight: 500; transition: all 0.2s; }
+  .btn-primary:hover { background: #c0446f; }
+  .btn-outline { background: transparent; color: white; padding: 14px 36px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); font-weight: 500; transition: all 0.2s; }
+  .btn-outline:hover { border-color: white; }
+  .hero-right { background: #f0ece4; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 80px 2rem 2rem; }
+  .hero-photo { width: 100%; object-fit: cover; }
+  .hero-photo.tall { grid-row: span 2; height: 100%; }
+  .hero-photo.short { height: 200px; }
+  .hero-stats { grid-column: span 2; display: flex; gap: 2rem; justify-content: center; padding: 1rem 0 0; }
+  .stat { text-align: center; }
+  .stat strong { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dark); display: block; }
+  .stat span { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* PAGE HEADER */
+  .page-header { padding: 3rem 4rem 2rem; border-bottom: 0.5px solid #e0ddd6; }
+  .page-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--dark); }
+  .page-header p { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .filter-bar { padding: 1.5rem 4rem; display: flex; gap: 12px; flex-wrap: wrap; border-bottom: 0.5px solid #e0ddd6; }
+  .filter-btn { padding: 8px 20px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: 0.5px solid #ccc; background: transparent; transition: all 0.2s; font-weight: 500; }
+  .filter-btn:hover, .filter-btn.active { background: var(--dark); color: white; border-color: var(--dark); }
+
+  /* LOOKBOOK */
+  .lookbook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; }
+  .look-item { position: relative; overflow: hidden; cursor: pointer; }
+  .look-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform 0.5s; display: block; }
+  .look-item.large .look-img { aspect-ratio: 3/5; }
+  .look-item:hover .look-img { transform: scale(1.05); }
+  .look-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%); padding: 1.5rem; transform: translateY(10px); opacity: 0; transition: all 0.3s; }
+  .look-item:hover .look-overlay { transform: translateY(0); opacity: 1; }
+  .look-overlay h3 { font-family: 'Playfair Display', serif; color: white; font-size: 18px; }
+  .look-overlay span { font-size: 11px; color: rgba(255,255,255,0.7); letter-spacing: 1.5px; text-transform: uppercase; }
+  .look-tag { position: absolute; top: 14px; left: 14px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; font-weight: 500; }
+
+  /* STYLE GUIDE */
+  .style-content { padding: 3rem 4rem; }
+  .style-intro { max-width: 600px; margin-bottom: 3rem; }
+  .style-intro h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; }
+  .style-intro p { color: var(--muted); line-height: 1.8; }
+  .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+  .style-card { overflow: hidden; border: 0.5px solid #e0ddd6; cursor: pointer; transition: all 0.2s; }
+  .style-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .style-card-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .style-card-body { padding: 1.2rem; position: relative; }
+  .style-card-body::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .style-card.s1 .style-card-body::before { background: var(--pink); }
+  .style-card.s2 .style-card-body::before { background: var(--amber); }
+  .style-card.s3 .style-card-body::before { background: var(--coral); }
+  .style-card.s4 .style-card-body::before { background: #7F77DD; }
+  .style-card.s5 .style-card-body::before { background: #1D9E75; }
+  .style-card.s6 .style-card-body::before { background: var(--dark); }
+  .style-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 4px; }
+  .style-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .style-tips { background: var(--dark); padding: 3rem 4rem; margin: 0 -4rem; color: white; }
+  .style-tips h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 2rem; }
+  .tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .tip { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .tip-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--pink); opacity: 0.6; line-height: 1; flex-shrink: 0; }
+  .tip h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .tip p { font-size: 13px; color: #aaa; line-height: 1.7; }
+
+  /* TRENDS */
+  .trends-content { padding: 3rem 4rem; }
+  .trend-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem; align-items: center; }
+  .trend-hero-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .trend-hero-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+  .trend-hero-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+  .trend-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+  .trend-tag { padding: 6px 16px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .trend-tag.hot { background: var(--pink); color: white; }
+  .trend-tag.new { background: var(--amber); color: var(--dark); }
+  .trend-tag.classic { background: #f0ece4; color: var(--dark); border: 0.5px solid #ccc; }
+  .trends-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .trend-mini { overflow: hidden; border: 0.5px solid #e0ddd6; cursor: pointer; transition: transform 0.2s; }
+  .trend-mini:hover { transform: translateY(-4px); }
+  .trend-mini-img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .trend-mini-info { padding: 1rem; }
+  .trend-mini-info h4 { font-family: 'Playfair Display', serif; font-size: 15px; margin-bottom: 4px; }
+  .trend-mini-info p { font-size: 12px; color: var(--muted); }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: white; padding: 3rem 4rem; margin-top: 4rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+  .footer-brand p { font-size: 13px; color: #888; line-height: 1.8; margin-top: 1rem; }
+  .footer-col h5 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 1rem; }
+  .footer-col a { display: block; color: #ccc; font-size: 13px; text-decoration: none; margin-bottom: 8px; cursor: pointer; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 0.5px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; font-size: 12px; color: #666; }
+  .photo-credit { font-size: 10px; color: #999; text-align: right; padding: 6px 8px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 3rem 2rem; }
+    .hero-title { font-size: 2.8rem; }
+    .page-header { padding: 2rem 1.5rem 1rem; }
+    .filter-bar { padding: 1rem 1.5rem; }
+    .lookbook-grid { grid-template-columns: repeat(2, 1fr); }
+    .style-content { padding: 2rem 1.5rem; }
+    .style-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .style-tips { padding: 2rem 1.5rem; margin: 0 -1.5rem; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .trends-content { padding: 2rem 1.5rem; }
+    .trend-hero { grid-template-columns: 1fr; }
+    .trends-row { grid-template-columns: repeat(2, 1fr); }
+    footer { padding: 2rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">STYLE <span>KEO</span></div>
+  <div class="nav-links">
+    <a class="active" onclick="showPage('home',this)">Home</a>
+    <a onclick="showPage('lookbook',this)">Lookbook</a>
+    <a onclick="showPage('style',this)">Style Guide</a>
+    <a onclick="showPage('trends',this)">Trends</a>
+  </div>
+  <button class="nav-cta" onclick="showPage('lookbook', document.querySelectorAll('.nav-links a')[1])">Explore Now</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-left">
+      <span class="hero-badge">SS 2026 Collection</span>
+      <h1 class="hero-title">Dress Your<br><em>Boldest</em><br>Chapter</h1>
+      <p class="hero-desc">Curated looks, trend forecasts, and style guides for the modern woman who dresses with intention.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('lookbook', document.querySelectorAll('.nav-links a')[1])">View Lookbook</button>
+        <button class="btn-outline" onclick="showPage('style', document.querySelectorAll('.nav-links a')[2])">Style Guide</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-photo tall" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Trending fashion look">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <img class="hero-photo short" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=300&q=80" alt="Stylish outfit">
+        <img class="hero-photo short" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=300&q=80" alt="Fashion model">
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>200+</strong><span>Looks</span></div>
+        <div class="stat"><strong>12</strong><span>Seasons</span></div>
+        <div class="stat"><strong>50K</strong><span>Followers</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="photo-credit">Photos: Unsplash (Free to use, no copyright)</p>
+</div>
+
+<!-- LOOKBOOK -->
+<div id="lookbook" class="page">
+  <div class="page-header">
+    <h1>The Lookbook</h1>
+    <p>Carefully curated looks for every occasion, season, and mood.</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter(this)">All Looks</button>
+    <button class="filter-btn" onclick="setFilter(this)">Casual</button>
+    <button class="filter-btn" onclick="setFilter(this)">Office</button>
+    <button class="filter-btn" onclick="setFilter(this)">Evening</button>
+    <button class="filter-btn" onclick="setFilter(this)">Street Style</button>
+    <button class="filter-btn" onclick="setFilter(this)">Resort</button>
+  </div>
+  <div class="lookbook-grid">
+    <div class="look-item">
+      <img class="look-img" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&q=80" alt="Blossom Blush look">
+      <span class="look-tag" style="background:var(--pink);color:white;">New</span>
+      <div class="look-overlay"><span>Casual</span><h3>Blossom Blush</h3></div>
+    </div>
+    <div class="look-item large">
+      <img class="look-img" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&q=80" alt="Midnight Luxe look" style="aspect-ratio:3/5;">
+      <span class="look-tag" style="background:var(--amber);color:var(--dark);">Trending</span>
+      <div class="look-overlay"><span>Evening</span><h3>Midnight Luxe</h3></div>
+    </div>
+    <div class="look-item">
+      <img class="look-img" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=500&q=80" alt="Power Hour office look">
+      <div class="look-overlay"><span>Office</span><h3>Power Hour</h3></div>
+    </div>
+    <div class="look-item">
+      <img class="look-img" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80" alt="Golden Hour street style">
+      <span class="look-tag" style="background:var(--coral);color:white;">Hot</span>
+      <div class="look-overlay"><span>Street Style</span><h3>Golden Hour</h3></div>
+    </div>
+    <div class="look-item">
+      <img class="look-img" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=500&q=80" alt="Garden Party resort look">
+      <div class="look-overlay"><span>Resort</span><h3>Garden Party</h3></div>
+    </div>
+    <div class="look-item">
+      <img class="look-img" src="https://images.unsplash.com/photo-1550614000-4895a10e1bfd?w=500&q=80" alt="Lilac Dream casual look">
+      <div class="look-overlay"><span>Casual</span><h3>Lilac Dream</h3></div>
+    </div>
+  </div>
+  <p class="photo-credit">Photos: Unsplash (Free to use, no copyright)</p>
+</div>
+
+<!-- STYLE GUIDE -->
+<div id="style" class="page">
+  <div class="page-header">
+    <h1>Style Guide</h1>
+    <p>Your ultimate reference for dressing with confidence and intention.</p>
+  </div>
+  <div class="style-content">
+    <div class="style-intro">
+      <h2>Find Your Aesthetic</h2>
+      <p>Style is not about following rules — it's about knowing which ones to break. Explore our curated aesthetics and discover the one that speaks to your personality.</p>
+    </div>
+    <div class="style-grid">
+      <div class="style-card s1">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Romantic Femme">
+        <div class="style-card-body"><h3>Romantic Femme</h3><p>Soft florals, flowing silhouettes, and delicate details that celebrate femininity.</p></div>
+      </div>
+      <div class="style-card s2">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80" alt="Glam Maximalist">
+        <div class="style-card-body"><h3>Glam Maximalist</h3><p>Bold prints, layered jewelry, statement pieces. More is more.</p></div>
+      </div>
+      <div class="style-card s3">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80" alt="Fierce and Bold">
+        <div class="style-card-body"><h3>Fierce & Bold</h3><p>Strong shoulders, power cuts, rich textures. Dressing for the room before you enter.</p></div>
+      </div>
+      <div class="style-card s4">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400&q=80" alt="Dark Aesthetic">
+        <div class="style-card-body"><h3>Dark Aesthetic</h3><p>Moody tones, sharp tailoring, understated edge. Elegance with attitude.</p></div>
+      </div>
+      <div class="style-card s5">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Natural Minimal">
+        <div class="style-card-body"><h3>Natural Minimal</h3><p>Earth tones, clean lines, breathable fabrics. Quality over quantity.</p></div>
+      </div>
+      <div class="style-card s6">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=400&q=80" alt="Classic Chic">
+        <div class="style-card-body"><h3>Classic Chic</h3><p>Timeless pieces, perfect fits, investment dressing. Never goes out of style.</p></div>
+      </div>
+    </div>
+    <div class="style-tips">
+      <h2>Golden Style Rules</h2>
+      <div class="tips-grid">
+        <div class="tip"><span class="tip-num">01</span><div><h4>Fit is Everything</h4><p>The most expensive outfit falls flat if it doesn't fit. Always tailor key pieces.</p></div></div>
+        <div class="tip"><span class="tip-num">02</span><div><h4>Dress for Your Energy</h4><p>Your outfit should match how you want to feel, not just where you're going.</p></div></div>
+        <div class="tip"><span class="tip-num">03</span><div><h4>One Statement, Maximum</h4><p>Let one piece be the star. Build everything else around it in complementary tones.</p></div></div>
+        <div class="tip"><span class="tip-num">04</span><div><h4>Invest in Shoes & Bags</h4><p>These elevate any look. A great bag makes a simple outfit look intentional.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="photo-credit">Photos: Unsplash (Free to use, no copyright)</p>
+</div>
+
+<!-- TRENDS -->
+<div id="trends" class="page">
+  <div class="page-header">
+    <h1>Trend Report</h1>
+    <p>What's in, what's next, and what's timeless — SS 2026.</p>
+  </div>
+  <div class="trends-content">
+    <div class="trend-hero">
+      <img class="trend-hero-img" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80" alt="Romantic Maximalism trend">
+      <div class="trend-hero-text">
+        <div class="trend-tags">
+          <span class="trend-tag hot">Hot Right Now</span>
+          <span class="trend-tag new">SS 2026</span>
+        </div>
+        <h2>The Return of Romantic Maximalism</h2>
+        <p>Bold florals meet structured silhouettes in a trend that refuses to whisper. This season is all about volume, texture, and the confidence to take up space.</p>
+        <p style="color:var(--muted);font-size:13px;line-height:1.8;">Key pieces: ruffled midi skirts, puff-sleeve blouses, floral co-ords, embroidered jackets.</p>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+          <button class="btn-primary" onclick="showPage('lookbook', document.querySelectorAll('.nav-links a')[1])">Explore Lookbook</button>
+        </div>
+      </div>
+    </div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;">More Trends This Season</h2>
+    <div class="trends-row">
+      <div class="trend-mini">
+        <img class="trend-mini-img" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&q=80" alt="Burnt Orange trend">
+        <div class="trend-mini-info"><span class="trend-tag hot" style="font-size:10px;padding:3px 10px;">Trending</span><h4>Burnt Orange</h4><p>The colour of the season</p></div>
+      </div>
+      <div class="trend-mini">
+        <img class="trend-mini-img" src="https://images.unsplash.com/photo-1550614000-4895a10e1bfd?w=400&q=80" alt="Baby Blue Suiting">
+        <div class="trend-mini-info"><span class="trend-tag new" style="font-size:10px;padding:3px 10px;">New</span><h4>Baby Blue Suiting</h4><p>Soft power dressing</p></div>
+      </div>
+      <div class="trend-mini">
+        <img class="trend-mini-img" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Lavender trend">
+        <div class="trend-mini-info"><span class="trend-tag classic" style="font-size:10px;padding:3px 10px;">Classic</span><h4>Lavender Everything</h4><p>Dreamy from head to toe</p></div>
+      </div>
+      <div class="trend-mini">
+        <img class="trend-mini-img" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400&q=80" alt="All Black edit">
+        <div class="trend-mini-info"><span class="trend-tag classic" style="font-size:10px;padding:3px 10px;">Always In</span><h4>All Black Edit</h4><p>Timeless after all</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="photo-credit">Photos: Unsplash (Free to use, no copyright)</p>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">STYLE <span style="color:var(--pink)">KEO</span></div>
+      <p>Where fashion meets intention. Curated looks and style wisdom for the modern woman.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a onclick="showPage('lookbook',document.querySelectorAll('.nav-links a')[1])">Lookbook</a>
+      <a onclick="showPage('style',document.querySelectorAll('.nav-links a')[2])">Style Guide</a>
+      <a onclick="showPage('trends',document.querySelectorAll('.nav-links a')[3])">Trends</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Style Keo. All rights reserved.</span>
+    <span>Designed with ♡ for bold women</span>
+  </div>
+</footer>
+
+<script>
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+}
+function setFilter(btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
